@@ -1,4 +1,4 @@
-import json
+import os
 from typing import Any
 
 import pythoncom
@@ -52,4 +52,7 @@ def alaamri_autocad_export_entities() -> list[dict[str, Any]]:
 
 
 if __name__ == "__main__":
-    mcp.run(transport="stdio")
+    transport = os.getenv("MCP_TRANSPORT", "stdio").lower()
+    if transport not in {"stdio", "streamable-http"}:
+        raise SystemExit("MCP_TRANSPORT must be 'stdio' or 'streamable-http'")
+    mcp.run(transport=transport)
