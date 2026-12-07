@@ -1,8 +1,8 @@
 # Alaamri AutoCAD MCP
 
-خادم MCP محلي باسم العامري للتعامل مع AutoCAD عبر COM.
+خادم MCP مستقل باسم العامري للتعامل مع AutoCAD المحلي عبر COM.
 
-راجع [دليل التثبيت](INSTALLATION.md) و[قائمة الخصائص](FEATURES.md).
+راجع [دليل التثبيت](INSTALLATION.md)، [النسخة المحلية المستقلة](LOCAL-ONLY.md)، و[قائمة الخصائص](FEATURES.md).
 
 ## التثبيت
 

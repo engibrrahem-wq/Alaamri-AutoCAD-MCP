@@ -31,17 +31,11 @@ codex mcp add alaamri-autocad -- python "C:\path\to\Alaamri-AutoCAD-MCP\server.p
 - تأكد من فتح رسم DWG قبل استدعاء الأدوات.
 - إذا لم يتعرف Python على `win32com`، أعد تنفيذ أمر تثبيت المتطلبات.
 
-## التشغيل السحابي / عن بُعد
-
-التشغيل السحابي يوفّر واجهة HTTP، لكن AutoCAD يجب أن يبقى مفتوحًا على جهاز
-Windows الذي يشغّل هذا الخادم.
+## التثبيت بنقرة PowerShell
 
 ```powershell
-$env:MCP_TRANSPORT = "streamable-http"
-$env:MCP_HOST = "0.0.0.0"
-$env:MCP_PORT = "8000"
-python server.py
+Set-ExecutionPolicy -Scope Process Bypass
+./install.ps1
 ```
 
-استخدم عنوان HTTPS آمنًا مثل `https://your-domain.example/mcp`، ولا تعرض
-المنفذ مباشرة على الإنترنت. يجب استخدام reverse proxy مع HTTPS ومصادقة.
+هذا التسجيل محلي على جهاز المستخدم ويشغّل `server.py` عبر `stdio`.

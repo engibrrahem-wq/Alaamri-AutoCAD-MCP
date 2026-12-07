@@ -1,4 +1,3 @@
-import os
 from typing import Any
 
 import pythoncom
@@ -52,7 +51,5 @@ def alaamri_autocad_export_entities() -> list[dict[str, Any]]:
 
 
 if __name__ == "__main__":
-    transport = os.getenv("MCP_TRANSPORT", "stdio").lower()
-    if transport not in {"stdio", "streamable-http"}:
-        raise SystemExit("MCP_TRANSPORT must be 'stdio' or 'streamable-http'")
-    mcp.run(transport=transport)
+    # Local-only transport: AutoCAD stays on the user's Windows machine.
+    mcp.run(transport="stdio")
